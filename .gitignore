@@ -1,0 +1,9 @@
+node_modules/
+client/node_modules/
+client/dist/
+data/
+.env
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.playwright-cli/

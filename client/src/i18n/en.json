@@ -1,0 +1,220 @@
+{
+  "app": {
+    "name": "GlobalVenture",
+    "tagline": "Enterprise Overseas Advisory",
+    "description": "AI-Powered Overseas Investment Risk Assessment"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "newReport": "New Report",
+    "admin": "Admin Panel",
+    "logout": "Logout",
+    "language": "Language"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "email": "Email Address",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "name": "Full Name",
+    "loginTitle": "Welcome Back",
+    "loginSubtitle": "Sign in to your GlobalVenture account",
+    "registerTitle": "Create Account",
+    "registerSubtitle": "Start your global business journey",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "loginLink": "Sign in now",
+    "registerLink": "Register now",
+    "passwordMismatch": "Passwords do not match",
+    "loginFailed": "Login failed. Please check your email and password.",
+    "registerFailed": "Registration failed. Please try again."
+  },
+  "dashboard": {
+    "title": "My Reports",
+    "subtitle": "Manage and view your overseas investment analysis reports",
+    "empty": "No Reports Yet",
+    "emptyDescription": "Click \"New Report\" to start your first overseas investment analysis",
+    "createFirst": "Create Your First Report",
+    "status": {
+      "pending": "Pending",
+      "generating": "Generating",
+      "completed": "Completed",
+      "failed": "Failed"
+    },
+    "columns": {
+      "company": "Company",
+      "country": "Target Country",
+      "industry": "Industry",
+      "status": "Status",
+      "createdAt": "Created At",
+      "actions": "Actions"
+    },
+    "actions": {
+      "view": "View",
+      "download": "Download PDF",
+      "delete": "Delete",
+      "confirmDelete": "Are you sure you want to delete this report? This action cannot be undone."
+    }
+  },
+  "report": {
+    "title": "Generate Investment Risk Report",
+    "subtitle": "Fill in company details, select a target country, and AI will generate a professional overseas investment risk assessment report",
+    "steps": {
+      "companyInfo": "Company Info",
+      "targetCountry": "Target Country",
+      "customQuestions": "Custom Questions",
+      "review": "Review & Submit"
+    },
+    "fields": {
+      "companyName": "Company Name",
+      "companyNamePlaceholder": "Enter your full company name",
+      "companyIndustry": "Industry",
+      "companyIndustryPlaceholder": "e.g., Semiconductor, E-commerce, New Energy Vehicles",
+      "companySize": "Company Size",
+      "companyRevenue": "Annual Revenue",
+      "overseasOperations": "Existing Overseas Operations",
+      "overseasOperationsPlaceholder": "Describe your current overseas business (enter \"None\" if not applicable)",
+      "targetCountry": "Target Country/Region",
+      "businessObjective": "Business Objective",
+      "businessObjectivePlaceholder": "Describe your business plan in the target country in detail, e.g., establish a subsidiary, build a factory, expand sales channels",
+      "specificQuestions": "Specific Questions",
+      "addQuestion": "Add Question",
+      "questionPlaceholder": "Enter a question you are particularly concerned about",
+      "removeQuestion": "Remove"
+    },
+    "companySize": {
+      "micro": "Micro (<20 employees)",
+      "small": "Small (20-100 employees)",
+      "medium": "Medium (100-500 employees)",
+      "large": "Large (500-2000 employees)",
+      "enterprise": "Enterprise (>2000 employees)"
+    },
+    "revenue": {
+      "under1m": "Under 1M CNY",
+      "1m_10m": "1M - 10M CNY",
+      "10m_100m": "10M - 100M CNY",
+      "100m_1b": "100M - 1B CNY",
+      "over1b": "Over 1B CNY"
+    },
+    "countries": {
+      "singapore": "Singapore",
+      "malaysia": "Malaysia",
+      "vietnam": "Vietnam",
+      "thailand": "Thailand",
+      "indonesia": "Indonesia",
+      "philippines": "Philippines",
+      "myanmar": "Myanmar",
+      "cambodia": "Cambodia",
+      "laos": "Laos",
+      "brunei": "Brunei"
+    },
+    "review": {
+      "title": "Report Preview",
+      "companyInfo": "Company Information",
+      "targetInfo": "Target Country Information",
+      "questions": "Custom Questions",
+      "noQuestions": "No specific questions",
+      "estimatedTime": "Estimated generation time: 2-5 minutes",
+      "disclaimer": "This report is AI-generated and for reference only. Please consult professional lawyers and accountants for major decisions."
+    },
+    "actions": {
+      "next": "Next",
+      "previous": "Previous",
+      "submit": "Generate Report",
+      "submitting": "Submitting...",
+      "backToDashboard": "Back to Dashboard"
+    },
+    "validation": {
+      "required": "This field is required",
+      "companyNameRequired": "Please enter the company name",
+      "industryRequired": "Please select or enter an industry",
+      "countryRequired": "Please select a target country",
+      "objectiveRequired": "Please describe your business objective"
+    },
+    "success": {
+      "title": "Report Submitted",
+      "message": "Your report is being generated. You can view and download it from the dashboard once complete."
+    }
+  },
+  "reportView": {
+    "title": "Report Details",
+    "generating": "Report is being generated...",
+    "generatingHint": "Please wait while AI is preparing your professional report",
+    "failed": "Report generation failed",
+    "failedHint": "Please retry or contact an administrator",
+    "retry": "Regenerate",
+    "download": "Download PDF Report",
+    "back": "Back"
+  },
+  "admin": {
+    "title": "Admin Panel",
+    "subtitle": "Configure system parameters and manage users",
+    "tabs": {
+      "llm": "LLM Configuration",
+      "prompt": "System Prompt",
+      "users": "User Management"
+    },
+    "llm": {
+      "provider": "Model Provider",
+      "model": "Model Name",
+      "providers": {
+        "deepseek": "DeepSeek",
+        "openrouter": "OpenRouter",
+        "kimi": "Kimi (Moonshot AI)",
+        "gemini": "Google Gemini"
+      },
+      "models": {
+        "deepseek": "deepseek-chat (V4 Pro)",
+        "openrouter": "google/gemini-2.5-flash-preview",
+        "kimi": "moonshot-v1-128k",
+        "gemini": "gemini-2.5-flash-preview-05-20"
+      },
+      "imageGeneration": "Image Generation",
+      "imageEnabled": "Enable image generation in reports",
+      "imageDisabled": "Disabled",
+      "imageNote": "When enabled, images will be generated via OpenRouter",
+      "saved": "Configuration saved"
+    },
+    "prompt": {
+      "label": "System Prompt",
+      "description": "Customize the system prompt used when AI generates reports",
+      "reset": "Reset to Default",
+      "save": "Save Prompt",
+      "saved": "Prompt saved",
+      "resetConfirm": "Are you sure you want to reset to the default prompt? Current content will be overwritten.",
+      "langZh": "Chinese Prompt",
+      "langEn": "English Prompt"
+    },
+    "users": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "admin": "Admin",
+      "user": "User",
+      "createdAt": "Registered At",
+      "actions": "Actions",
+      "setAdmin": "Set as Admin",
+      "removeAdmin": "Remove Admin",
+      "cannotRemoveSelf": "Cannot remove your own admin privileges"
+    },
+    "save": "Save Settings"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "success": "Operation successful",
+    "failed": "Operation failed"
+  },
+  "footer": {
+    "copyright": "\u00a9 2026 GlobalVenture. All rights reserved.",
+    "disclaimer": "AI-generated content is for reference only and does not constitute legal or investment advice."
+  }
+}

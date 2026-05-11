@@ -1,0 +1,220 @@
+{
+  "app": {
+    "name": "环球智投",
+    "tagline": "企业出海智能顾问",
+    "description": "AI驱动的海外投资风险评估报告"
+  },
+  "nav": {
+    "dashboard": "控制台",
+    "newReport": "生成报告",
+    "admin": "管理面板",
+    "logout": "退出登录",
+    "language": "语言"
+  },
+  "auth": {
+    "login": "登录",
+    "register": "注册",
+    "email": "邮箱地址",
+    "password": "密码",
+    "confirmPassword": "确认密码",
+    "name": "姓名",
+    "loginTitle": "欢迎回来",
+    "loginSubtitle": "登录您的环球智投账户",
+    "registerTitle": "创建账户",
+    "registerSubtitle": "开启您的全球化商业之旅",
+    "noAccount": "还没有账户？",
+    "hasAccount": "已有账户？",
+    "loginLink": "立即登录",
+    "registerLink": "立即注册",
+    "passwordMismatch": "两次密码输入不一致",
+    "loginFailed": "登录失败，请检查邮箱和密码",
+    "registerFailed": "注册失败，请重试"
+  },
+  "dashboard": {
+    "title": "我的报告",
+    "subtitle": "管理和查看您的海外投资分析报告",
+    "empty": "暂无报告",
+    "emptyDescription": "点击「生成报告」开始您的第一份海外投资分析",
+    "createFirst": "生成第一份报告",
+    "status": {
+      "pending": "等待中",
+      "generating": "生成中",
+      "completed": "已完成",
+      "failed": "生成失败"
+    },
+    "columns": {
+      "company": "企业名称",
+      "country": "目的国",
+      "industry": "行业",
+      "status": "状态",
+      "createdAt": "创建时间",
+      "actions": "操作"
+    },
+    "actions": {
+      "view": "查看",
+      "download": "下载PDF",
+      "delete": "删除",
+      "confirmDelete": "确定删除此报告？此操作不可撤销。"
+    }
+  },
+  "report": {
+    "title": "生成投资风险报告",
+    "subtitle": "填写企业信息，选择目的国，AI将为您生成专业的海外投资风险评估报告",
+    "steps": {
+      "companyInfo": "企业信息",
+      "targetCountry": "选择目的国",
+      "customQuestions": "定制问题",
+      "review": "确认提交"
+    },
+    "fields": {
+      "companyName": "企业名称",
+      "companyNamePlaceholder": "请输入您的企业全称",
+      "companyIndustry": "所属行业",
+      "companyIndustryPlaceholder": "如：半导体、电子商务、新能源汽车等",
+      "companySize": "企业规模",
+      "companyRevenue": "年营收规模",
+      "overseasOperations": "现有海外业务",
+      "overseasOperationsPlaceholder": "描述您目前的海外业务情况（如无请填「无」）",
+      "targetCountry": "目的国家/地区",
+      "businessObjective": "出海目标",
+      "businessObjectivePlaceholder": "详细描述您在目的国的业务计划，例如：设立子公司、建设工厂、拓展销售渠道等",
+      "specificQuestions": "特定关注问题",
+      "addQuestion": "添加问题",
+      "questionPlaceholder": "输入您特别关注的问题",
+      "removeQuestion": "移除"
+    },
+    "companySize": {
+      "micro": "微型企业（<20人）",
+      "small": "小型企业（20-100人）",
+      "medium": "中型企业（100-500人）",
+      "large": "大型企业（500-2000人）",
+      "enterprise": "集团企业（>2000人）"
+    },
+    "revenue": {
+      "under1m": "100万元以下",
+      "1m_10m": "100万-1000万元",
+      "10m_100m": "1000万-1亿元",
+      "100m_1b": "1亿-10亿元",
+      "over1b": "10亿元以上"
+    },
+    "countries": {
+      "singapore": "新加坡",
+      "malaysia": "马来西亚",
+      "vietnam": "越南",
+      "thailand": "泰国",
+      "indonesia": "印度尼西亚",
+      "philippines": "菲律宾",
+      "myanmar": "缅甸",
+      "cambodia": "柬埔寨",
+      "laos": "老挝",
+      "brunei": "文莱"
+    },
+    "review": {
+      "title": "报告预览",
+      "companyInfo": "企业信息",
+      "targetInfo": "目的国信息",
+      "questions": "定制问题",
+      "noQuestions": "无特定问题",
+      "estimatedTime": "报告预计生成时间：2-5分钟",
+      "disclaimer": "本报告由AI生成，仅供参考。重大决策请咨询专业律师和会计师。"
+    },
+    "actions": {
+      "next": "下一步",
+      "previous": "上一步",
+      "submit": "生成报告",
+      "submitting": "正在提交...",
+      "backToDashboard": "返回控制台"
+    },
+    "validation": {
+      "required": "此项为必填",
+      "companyNameRequired": "请输入企业名称",
+      "industryRequired": "请选择或输入行业",
+      "countryRequired": "请选择目的国",
+      "objectiveRequired": "请描述出海目标"
+    },
+    "success": {
+      "title": "报告已提交",
+      "message": "您的报告正在生成中，完成后可在控制台查看和下载。"
+    }
+  },
+  "reportView": {
+    "title": "报告详情",
+    "generating": "报告正在生成中...",
+    "generatingHint": "请稍候，AI正在为您撰写专业报告",
+    "failed": "报告生成失败",
+    "failedHint": "请重试或联系管理员",
+    "retry": "重新生成",
+    "download": "下载PDF报告",
+    "back": "返回"
+  },
+  "admin": {
+    "title": "管理面板",
+    "subtitle": "配置系统参数和管理用户",
+    "tabs": {
+      "llm": "大模型配置",
+      "prompt": "系统提示词",
+      "users": "用户管理"
+    },
+    "llm": {
+      "provider": "模型服务商",
+      "model": "模型名称",
+      "providers": {
+        "deepseek": "DeepSeek",
+        "openrouter": "OpenRouter",
+        "kimi": "Kimi (月之暗面)",
+        "gemini": "Google Gemini"
+      },
+      "models": {
+        "deepseek": "deepseek-chat (V4 Pro)",
+        "openrouter": "google/gemini-2.5-flash-preview",
+        "kimi": "moonshot-v1-128k",
+        "gemini": "gemini-2.5-flash-preview-05-20"
+      },
+      "imageGeneration": "图片生成",
+      "imageEnabled": "启用报告内图片生成",
+      "imageDisabled": "已禁用",
+      "imageNote": "启用后将通过OpenRouter调用图片生成模型",
+      "saved": "配置已保存"
+    },
+    "prompt": {
+      "label": "系统提示词",
+      "description": "自定义AI生成报告时使用的系统提示词",
+      "reset": "重置为默认",
+      "save": "保存提示词",
+      "saved": "提示词已保存",
+      "resetConfirm": "确定重置为默认提示词？当前内容将被覆盖。",
+      "langZh": "中文提示词",
+      "langEn": "English提示词"
+    },
+    "users": {
+      "name": "姓名",
+      "email": "邮箱",
+      "role": "角色",
+      "admin": "管理员",
+      "user": "普通用户",
+      "createdAt": "注册时间",
+      "actions": "操作",
+      "setAdmin": "设为管理员",
+      "removeAdmin": "取消管理员",
+      "cannotRemoveSelf": "不能取消自己的管理员权限"
+    },
+    "save": "保存设置"
+  },
+  "common": {
+    "loading": "加载中...",
+    "error": "出错了",
+    "retry": "重试",
+    "save": "保存",
+    "cancel": "取消",
+    "confirm": "确认",
+    "delete": "删除",
+    "edit": "编辑",
+    "close": "关闭",
+    "success": "操作成功",
+    "failed": "操作失败"
+  },
+  "footer": {
+    "copyright": "\u00a9 2026 环球智投 GlobalVenture. 保留所有权利。",
+    "disclaimer": "AI生成内容仅供参考，不构成法律或投资建议。"
+  }
+}
