@@ -10,7 +10,7 @@
     ↓
 Nginx (宝塔面板管理)
     ├── 静态文件 → /www/wwwroot/globalventure/client/dist/
-    └── /api/*   → 反向代理 → Node.js :3001 (PM2 管理)
+    └── /api/*   → 反向代理 → Node.js :3001 (systemd 管理)
                                   ↓
                               SQLite 数据库
                               Puppeteer → PDF
@@ -45,7 +45,7 @@ yum install -y wget && wget -O install.sh https://download.bt.cn/install/install
 登录宝塔面板，安装以下软件：
 
 - **Nginx**（必选，推荐 1.24+）
-- **PM2管理器**（可选，也可以命令行装）
+- 后端由系统自带的 **systemd** 管理
 
 > 不需要安装 MySQL/PHP/Apache。
 
@@ -124,47 +124,21 @@ ssh -T git@github.com
 
 ## 第三步：首次部署
 
-### 3.1 安装系统依赖
+### 3.1 手工准备运行环境
 
-将 `deploy.sh` 上传到服务器（或先手动 clone 仓库），然后执行：
+`deploy.sh` 只更新已经配置好的服务器，不负责首次安装。新服务器需先手工完成以下准备：
 
-```bash
-# 上传 deploy.sh 到服务器（方法一：scp）
-scp deploy.sh root@你的服务器IP:/root/
+- 安装系统 Node.js 和 npm，确保服务使用的 Node.js 位于 `/usr/bin/node`，不要使用 root 的 nvm。
+- 创建专用系统账号及同名组 `globalventure`，禁止交互登录。
+- 将仓库克隆到 `/www/wwwroot/globalventure`，代码归 `root:root`，服务账号仅可读取和执行；将 `deploy.sh` 复制到 `/root/deploy.sh`，供配置及执行。
+- 创建 `data/reports` 和 `server/data/reports`；`data` 及其内容归 `globalventure:globalventure`，`data` 目录权限为 `700`。`server/data/reports` 归 root，服务账号只需读取和进入。
+- 按 3.2 准备 PDF 运行环境，按 3.4 创建 systemd 服务，按 3.5 手工配置 `.env`。
 
-# 登录服务器
-ssh root@你的服务器IP
+### 3.2 准备 PDF 浏览器和字体
 
-# 执行首次安装
-bash /root/deploy.sh --first-run
-```
+手工在 `/opt/globalventure-pdf` 中准备与项目 Puppeteer 版本兼容的 Chromium、所需共享库和中文字体，并提供可执行的浏览器启动入口 `/opt/globalventure-pdf/chrome`。目录和文件归 root，`globalventure` 账号可以读取和执行，不能写入；启动入口需正确加载该目录中的库和字体。
 
-这会自动安装：
-- Node.js 20（通过 nvm）
-- PM2 进程管理器
-- Chromium 系统依赖（用于 PDF 生成）
-- 生成 Deploy Key（如果之前没生成过）
-
-### 3.2 安装楷体字体（PDF 报告必需）
-
-PDF 报告使用楷体(KaiTi)排版，Linux 默认不带此字体。
-
-```bash
-# 在你的 Windows/Mac 电脑上找到 simkai.ttf
-# Windows 路径: C:\Windows\Fonts\simkai.ttf
-# 也可以从网上下载开源楷体
-
-# 上传到服务器
-scp simkai.ttf root@你的服务器IP:/usr/share/fonts/chinese/
-
-# 在服务器上刷新字体缓存
-ssh root@你的服务器IP
-sudo mkdir -p /usr/share/fonts/chinese
-sudo fc-cache -fv
-
-# 验证
-fc-list :lang=zh | grep -i kai
-```
+systemd 服务通过 `PUPPETEER_EXECUTABLE_PATH` 使用此入口（见 3.4）。部署脚本会跳过 Puppeteer 的浏览器下载，不会安装或修复这个目录；首次准备后应以服务账号实际验证中文 PDF 生成。
 
 ### 3.3 修改 deploy.sh 配置
 
@@ -174,29 +148,58 @@ fc-list :lang=zh | grep -i kai
 vi /root/deploy.sh
 ```
 
-需要修改的变量：
+按实际情况核对以下变量，`API_PORT` 必须与 `.env` 中的 `PORT` 一致，`DOMAIN` 必须与 Nginx 的 HTTPS 域名一致：
 
 ```bash
-REPO_URL="git@github.com:你的用户名/globalventure.git"  # GitHub 仓库地址
-BRANCH="main"                                            # 分支名
-DOMAIN="your-domain.com"                                 # 你的域名
-API_PORT=3001                                            # 后端端口
+BRANCH="main"                # 分支名
+DOMAIN="your-domain.com"     # 你的域名
+API_PORT=3001                # 后端端口
 ```
 
-### 3.4 执行部署
+### 3.4 创建 systemd 服务并执行部署
+
+手工创建 `/etc/systemd/system/globalventure.service`，最短配置示例如下：
+
+```ini
+[Unit]
+Description=GlobalVenture API
+After=network.target
+
+[Service]
+User=globalventure
+Group=globalventure
+WorkingDirectory=/www/wwwroot/globalventure
+ExecStart=/usr/bin/node /www/wwwroot/globalventure/server/index.js
+Environment=PUPPETEER_EXECUTABLE_PATH=/opt/globalventure-pdf/chrome
+Restart=always
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/www/wwwroot/globalventure/data
+MemoryMax=2G
+
+[Install]
+WantedBy=multi-user.target
+```
+
+先完成 3.5 的 `.env` 配置和第四步的 Nginx、HTTPS 配置，再以 root 执行（部署脚本会检查 HTTPS 首页）：
 
 ```bash
+systemctl daemon-reload
+systemctl enable globalventure
 bash /root/deploy.sh
 ```
 
 脚本会自动：
-1. 从 GitHub 克隆代码到 `/www/wwwroot/globalventure/`
-2. 从 `.env.example` 创建 `.env`
-3. 安装后端依赖
-4. 构建前端
-5. 用 PM2 启动后端
+1. 检查未提交改动；有改动就列出文件并停止，由人工先处理
+2. 拉取代码并仅作快进更新
+3. 安装后端依赖、构建前端
+4. 设置代码、数据和 `.env` 的属主及权限，不改 `.env` 内容
+5. 重启 `globalventure` 服务，检查服务状态、后端健康接口和首页
 
 ### 3.5 配置 .env
+
+首次部署前手工创建并填写 `.env`；后续部署不会创建或修改其内容。
 
 ```bash
 vi /www/wwwroot/globalventure/.env
@@ -223,10 +226,17 @@ DEFAULT_ADMIN_NAME=管理员姓名
 openssl rand -hex 32
 ```
 
-配置完成后重启后端：
+配置完成后设置属主和权限：
 
 ```bash
-pm2 restart globalventure-api
+chown root:globalventure /www/wwwroot/globalventure/.env
+chmod 640 /www/wwwroot/globalventure/.env
+```
+
+首次部署继续执行 3.4；已部署的服务修改配置后，用以下命令重启：
+
+```bash
+systemctl restart globalventure
 ```
 
 ---
@@ -286,16 +296,11 @@ curl -I http://your-domain.com/
 bash /root/deploy.sh
 ```
 
-脚本会自动拉取最新代码、重新构建前端、重启后端。
+脚本会检查本地改动、拉取最新代码、重新构建前端、重启 systemd 服务，并核对服务状态、后端健康接口和首页。只更新后端时也使用同一部署流程。
 
-如果只更新了后端代码（不涉及前端），可以手动操作：
+如果存在未提交改动（包括暂存、未暂存及未忽略的未跟踪文件），脚本会列出文件并停止。先人工检查、保全并处理这些改动，确认工作区干净后再运行；不要用 `git reset --hard` 或 `git clean` 清除现场。
 
-```bash
-cd /www/wwwroot/globalventure
-git pull origin main
-npm install
-pm2 restart globalventure-api
-```
+脚本没有失败自动退回功能，失败后需人工检查和处理。
 
 ---
 
@@ -303,19 +308,19 @@ pm2 restart globalventure-api
 
 ```bash
 # 查看后端状态
-pm2 status
+systemctl status globalventure
 
 # 查看后端日志（实时）
-pm2 logs globalventure-api
+journalctl -u globalventure -f
 
 # 查看后端日志（最近 100 行）
-pm2 logs globalventure-api --lines 100
+journalctl -u globalventure -n 100 --no-pager
 
 # 重启后端
-pm2 restart globalventure-api
+systemctl restart globalventure
 
 # 停止后端
-pm2 stop globalventure-api
+systemctl stop globalventure
 
 # 查看 Nginx 状态
 nginx -t          # 测试配置
@@ -343,14 +348,14 @@ free -h
 
 | 症状 | 可能原因 | 解决方法 |
 |------|---------|---------|
-| 502 Bad Gateway | 后端未启动 | `pm2 status` 检查，`pm2 logs` 看报错 |
+| 502 Bad Gateway | 后端未启动 | `systemctl status globalventure` 检查，`journalctl -u globalventure` 看报错 |
 | 前端白屏 | 根目录配置错误 | 确认 Nginx root 指向 `client/dist` |
 | API 404 | Nginx 未配置反代 | 检查 `location /api/` 配置 |
-| PDF 生成失败 | Chromium 依赖缺失 | 重跑 `deploy.sh --first-run` |
-| PDF 中文乱码 | 缺少楷体字体 | 安装 simkai.ttf，详见 3.2 |
+| PDF 生成失败 | 浏览器入口、依赖或服务配置有误 | 检查 `/opt/globalventure-pdf/chrome`、所需库及服务的 `PUPPETEER_EXECUTABLE_PATH`，用 `journalctl -u globalventure` 查看报错 |
+| PDF 中文乱码 | 中文字体缺失或未被加载 | 检查 `/opt/globalventure-pdf` 中的字体及加载配置，详见 3.2 |
 | 注册/登录失败 | JWT_SECRET 未配置 | 编辑 .env，设置 JWT_SECRET |
 | LLM 报错 | API Key 未配置 | 编辑 .env，填写至少一个 API Key |
-| 无法 git pull | Deploy Key 未配置 | 重新走第二步 |
+| 拉取代码失败 | Deploy Key 未配置 | 重新走第二步 |
 | 端口冲突 | 3001 被占用 | `lsof -i :3001`，改用其他端口 |
 
 ---
@@ -362,8 +367,12 @@ free -h
 3. **启用 HTTPS**：使用 Let's Encrypt 免费 SSL
 4. **定期备份**：设置宝塔计划任务，每天备份数据库
 5. **JWT_SECRET**：使用随机生成的长字符串，不要使用简单密码
-6. **API Key 保护**：.env 文件权限设为 600，不要提交到 Git
+6. **API Key 保护**：`.env` 归 `root:globalventure`，权限设为 `640`，不要提交到 Git
+7. **代码与数据权限**：代码归 root，服务账号不可写；`data` 及其内容归 `globalventure:globalventure`，`data` 目录权限为 `700`
 
 ```bash
-chmod 600 /www/wwwroot/globalventure/.env
+chown root:globalventure /www/wwwroot/globalventure/.env
+chmod 640 /www/wwwroot/globalventure/.env
+chown -hR globalventure:globalventure /www/wwwroot/globalventure/data
+chmod 700 /www/wwwroot/globalventure/data
 ```
