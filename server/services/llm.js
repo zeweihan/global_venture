@@ -1,5 +1,7 @@
 import db from '../db.js';
 
+const OPENROUTER_BASE_URL = (process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1').trim().replace(/\/+$/, '');
+
 /**
  * Get all settings from DB as a key-value object
  */
@@ -97,7 +99,7 @@ async function callOpenRouter(systemPrompt, userPrompt, model) {
     throw new Error('未配置 OPENROUTER_API_KEY 环境变量');
   }
 
-  const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+  const response = await fetch(`${OPENROUTER_BASE_URL}/chat/completions`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -358,7 +360,7 @@ export async function generateImage(prompt) {
   }
 
   try {
-    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    const response = await fetch(`${OPENROUTER_BASE_URL}/chat/completions`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
